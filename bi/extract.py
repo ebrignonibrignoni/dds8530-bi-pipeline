@@ -1,7 +1,8 @@
 """
 Extract: federal construction contract awards from the USAspending.gov API (NAICS sector 23,
-contract types A to D) for each month of the fiscal year, with retries and paging. Awards are
-ordered by award ID inside each month so the sample is not biased toward large awards.
+contract types A to D) signed in each month of the fiscal year, with retries and paging. Filtering
+on the date signed places each award in exactly one month; inside each month awards are ordered by
+start date, so the sample is not ordered by amount or by agency office code.
 Raw pages are saved as JSON so every run can be audited and replayed.
 """
 import json
@@ -41,9 +42,9 @@ def extract(fy=FISCAL_YEAR, pages=PAGES_PER_MONTH):
     for start, end in months(fy):
         for page in range(1, pages + 1):
             body = {"filters": {"award_type_codes": ["A", "B", "C", "D"],
-                                "time_period": [{"start_date": start, "end_date": end}],
+                                "time_period": [{"start_date": start, "end_date": end, "date_type": "date_signed"}],
                                 "naics_codes": {"require": ["23"]}},
-                    "fields": FIELDS, "page": page, "limit": 100, "sort": "Award ID", "order": "asc",
+                    "fields": FIELDS, "page": page, "limit": 100, "sort": "Start Date", "order": "asc",
                     "subawards": False}
             data = post(body)
             for r in data.get("results", []):

@@ -18,7 +18,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, average_precision_score, confusion_matrix, f1_score, roc_auc_score
-from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -71,10 +71,17 @@ def train(df):
         fitted[name] = gs.best_estimator_
     best = max(fitted, key=lambda k: results[k]["cv_roc_auc"])
     model = fitted[best]
+    # decision threshold tuned on out-of-fold training predictions (maximizes F1), never on the test split
+    oof = cross_val_predict(model, Xtr, ytr, cv=cv, method="predict_proba")[:, 1]
+    grid = np.round(np.arange(0.1, 0.91, 0.05), 2)
+    threshold = float(max(grid, key=lambda t: f1_score(ytr, (oof >= t).astype(int))))
+    model.threshold_ = threshold
     p = model.predict_proba(Xte)[:, 1]
-    pred = (p >= 0.5).astype(int)
+    pred = (p >= threshold).astype(int)
+    pred05 = (p >= 0.5).astype(int)
     summary = {"rows": len(df), "train_rows": len(Xtr), "test_rows": len(Xte), "positive_share": round(float(y.mean()), 4),
-               "selected_model": best, "models": results,
+               "selected_model": best, "models": results, "decision_threshold": threshold,
+               "test_at_default_0_5": {"accuracy": round(accuracy_score(yte, pred05), 4), "f1": round(f1_score(yte, pred05), 4)},
                "test": {"roc_auc": round(roc_auc_score(yte, p), 4), "accuracy": round(accuracy_score(yte, pred), 4),
                         "f1": round(f1_score(yte, pred), 4), "confusion_matrix": confusion_matrix(yte, pred).tolist()}}
     split = np.where(np.isin(np.arange(len(df)), ite), "test", "train")
@@ -84,7 +91,7 @@ def train(df):
 def score(df, model, split):
     out = df.copy()
     out["predicted_high_value_probability"] = model.predict_proba(features(df))[:, 1].round(4)
-    out["predicted_high_value"] = (out["predicted_high_value_probability"] >= 0.5).astype(int)
+    out["predicted_high_value"] = (out["predicted_high_value_probability"] >= getattr(model, "threshold_", 0.5)).astype(int)
     out["model_split"] = split
     out["risk_band"] = pd.cut(out["predicted_high_value_probability"], [-0.01, 0.33, 0.66, 1.0],
                               labels=["Low", "Medium", "High"]).astype(str)

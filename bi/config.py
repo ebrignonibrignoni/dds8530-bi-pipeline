@@ -11,7 +11,7 @@ RESULTS = ROOT / "results"
 DB_URL = os.environ.get("DB_URL", f"sqlite:///{ROOT / 'data' / 'warehouse.db'}")
 API = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
 FISCAL_YEAR = int(os.environ.get("FISCAL_YEAR", "2025"))        # FY2025 = Oct 2024 to Sep 2025
-PAGES_PER_MONTH = int(os.environ.get("PAGES_PER_MONTH", "5"))   # 100 awards per page
+PAGES_PER_MONTH = int(os.environ.get("PAGES_PER_MONTH", "10"))   # 100 awards per page
 SEED = 8530
 FIELDS = ["Award ID", "Recipient Name", "Award Amount", "Start Date", "End Date", "Awarding Agency",
           "Awarding Sub Agency", "Contract Award Type", "NAICS", "Place of Performance State Code", "Description"]
