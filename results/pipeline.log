@@ -1,0 +1,17 @@
+2026-12-12 17:17:05,809 | INFO | extract | 2024-10: 500 records so far
+2026-12-12 17:17:17,334 | INFO | extract | 2024-11: 1000 records so far
+2026-12-12 17:17:30,471 | INFO | extract | 2024-12: 1500 records so far
+2026-12-12 17:17:34,410 | INFO | extract | 2025-01: 2000 records so far
+2026-12-12 17:17:39,209 | INFO | extract | 2025-02: 2500 records so far
+2026-12-12 17:17:44,176 | INFO | extract | 2025-03: 3000 records so far
+2026-12-12 17:17:50,697 | INFO | extract | 2025-04: 3500 records so far
+2026-12-12 17:17:56,534 | INFO | extract | 2025-05: 4000 records so far
+2026-12-12 17:18:04,187 | INFO | extract | 2025-06: 4500 records so far
+2026-12-12 17:18:12,516 | INFO | extract | 2025-07: 5000 records so far
+2026-12-12 17:18:16,913 | INFO | extract | 2025-08: 5500 records so far
+2026-12-12 17:18:28,320 | INFO | extract | 2025-09: 6000 records so far
+2026-12-12 17:18:28,345 | INFO | extract | Extracted 6000 award records to usaspending_construction_fy2025.json
+2026-12-12 17:18:28,600 | INFO | transform | Cleaning report: {'rows_in': 6000, 'columns_in': 16, 'duplicate_awards_removed': 4709, 'zero_or_negative_amounts_removed': 62, 'missing_key_fields_removed': 0, 'end_before_start_removed': 0, 'missing_state_labeled_unknown': 2, 'rows_out': 1229, 'columns_out': 22}
+2026-12-12 17:18:37,147 | INFO | model | Model summary: {"selected_model": "gradient_boosting", "test": {"roc_auc": 0.8416, "accuracy": 0.8377, "f1": 0.4186, "confusion_matrix": [[240, 16], [34, 18]]}}
+2026-12-12 17:18:37,186 | INFO | load | Tableau extract: {'rows': 1229, 'columns': 24, 'file': 'data/tableau/construction_awards_scored.csv'}
+2026-12-12 17:18:37,187 | INFO | run_all | Run complete: {"finished_utc": "2026-12-12 17:18:37", "cleaning": {"rows_in": 6000, "columns_in": 16, "duplicate_awards_removed": 4709, "zero_or_negative_amounts_removed": 62, "missing_key_fields_removed": 0, "end_before_start_removed": 0, "missing_state_labeled_unknown": 2, "rows_out": 1229, "columns_out": 22}, "tableau_extract": {"rows": 1229, "columns": 24, "file": "data/tableau/construction_awards_scored.csv"}, "step_seconds": {"extract": 87.65, "transform": 0.25, "model": 8.55, "load": 0.04, "total": 96.49}, "selected_model": "gradient_boosting", "test": {"roc_auc": 0.8416, "accuracy": 0.8377, "f1": 0.4186, "confusion_matrix": [[240, 16], [34, 18]]}}
