@@ -1,5 +1,5 @@
 model,cv_roc_auc,test_roc_auc,tuning_seconds
 majority_baseline,0.5,0.5,
-logistic_regression,0.8227,0.8098,2.02
-random_forest,0.8458,0.8452,4.64
-gradient_boosting,0.8562,0.8416,1.75
+logistic_regression,0.9231,0.9299,1.84
+random_forest,0.9398,0.9431,8.46
+gradient_boosting,0.938,0.9436,5.04

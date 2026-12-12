@@ -1,41 +1,41 @@
 {
-  "finished_utc": "2026-12-12 17:18:37",
+  "finished_utc": "2026-12-12 17:23:16",
   "cleaning": {
-    "rows_in": 6000,
+    "rows_in": 11692,
     "columns_in": 16,
-    "duplicate_awards_removed": 4709,
-    "zero_or_negative_amounts_removed": 62,
+    "duplicate_awards_removed": 234,
+    "zero_or_negative_amounts_removed": 230,
     "missing_key_fields_removed": 0,
     "end_before_start_removed": 0,
-    "missing_state_labeled_unknown": 2,
-    "rows_out": 1229,
+    "missing_state_labeled_unknown": 1334,
+    "rows_out": 11228,
     "columns_out": 22
   },
   "tableau_extract": {
-    "rows": 1229,
+    "rows": 11228,
     "columns": 24,
     "file": "data/tableau/construction_awards_scored.csv"
   },
   "step_seconds": {
-    "extract": 87.65,
-    "transform": 0.25,
-    "model": 8.55,
-    "load": 0.04,
-    "total": 96.49
+    "extract": 171.25,
+    "transform": 0.49,
+    "model": 17.71,
+    "load": 0.24,
+    "total": 189.7
   },
-  "selected_model": "gradient_boosting",
+  "selected_model": "random_forest",
   "test": {
-    "roc_auc": 0.8416,
-    "accuracy": 0.8377,
-    "f1": 0.4186,
+    "roc_auc": 0.9431,
+    "accuracy": 0.9127,
+    "f1": 0.6887,
     "confusion_matrix": [
       [
-        240,
-        16
+        2291,
+        161
       ],
       [
-        34,
-        18
+        84,
+        271
       ]
     ]
   }

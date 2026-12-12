@@ -1,62 +1,67 @@
 {
-  "rows": 1229,
-  "train_rows": 921,
-  "test_rows": 308,
-  "positive_share": 0.1692,
-  "selected_model": "gradient_boosting",
+  "rows": 11228,
+  "train_rows": 8421,
+  "test_rows": 2807,
+  "positive_share": 0.1265,
+  "selected_model": "random_forest",
   "models": {
     "majority_baseline": {
       "cv_roc_auc": 0.5,
       "test_roc_auc": 0.5,
-      "test_accuracy": 0.8312
+      "test_accuracy": 0.8735
     },
     "logistic_regression": {
-      "cv_roc_auc": 0.8227,
+      "cv_roc_auc": 0.9231,
       "best_params": {
-        "clf__C": 1.0
+        "clf__C": 0.1
       },
-      "tuning_seconds": 2.02,
+      "tuning_seconds": 1.84,
       "grid_size": 3,
-      "test_roc_auc": 0.8098,
-      "test_avg_precision": 0.4474
+      "test_roc_auc": 0.9299,
+      "test_avg_precision": 0.5625
     },
     "random_forest": {
-      "cv_roc_auc": 0.8458,
+      "cv_roc_auc": 0.9398,
       "best_params": {
-        "clf__max_depth": 8,
+        "clf__max_depth": null,
         "clf__min_samples_leaf": 5,
         "clf__n_estimators": 200
       },
-      "tuning_seconds": 4.64,
+      "tuning_seconds": 8.46,
       "grid_size": 6,
-      "test_roc_auc": 0.8452,
-      "test_avg_precision": 0.5071
+      "test_roc_auc": 0.9431,
+      "test_avg_precision": 0.7313
     },
     "gradient_boosting": {
-      "cv_roc_auc": 0.8562,
+      "cv_roc_auc": 0.938,
       "best_params": {
         "clf__learning_rate": 0.05,
         "clf__max_depth": 3,
         "clf__max_iter": 200
       },
-      "tuning_seconds": 1.75,
+      "tuning_seconds": 5.04,
       "grid_size": 4,
-      "test_roc_auc": 0.8416,
-      "test_avg_precision": 0.5076
+      "test_roc_auc": 0.9436,
+      "test_avg_precision": 0.7332
     }
   },
+  "decision_threshold": 0.7,
+  "test_at_default_0_5": {
+    "accuracy": 0.8614,
+    "f1": 0.6278
+  },
   "test": {
-    "roc_auc": 0.8416,
-    "accuracy": 0.8377,
-    "f1": 0.4186,
+    "roc_auc": 0.9431,
+    "accuracy": 0.9127,
+    "f1": 0.6887,
     "confusion_matrix": [
       [
-        240,
-        16
+        2291,
+        161
       ],
       [
-        34,
-        18
+        84,
+        271
       ]
     ]
   }
