@@ -1,0 +1,2 @@
+# Linux/macOS cron alternative (crontab -e): weekly refresh every Monday at 05:17 local time
+17 5 * * 1 cd /path/to/dds8530-bi-pipeline && /usr/bin/python3 run_all.py >> results/cron.log 2>&1
