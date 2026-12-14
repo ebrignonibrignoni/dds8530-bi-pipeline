@@ -32,3 +32,20 @@
 2026-12-12 17:23:15,994 | INFO | model | Model summary: {"selected_model": "random_forest", "test": {"roc_auc": 0.9431, "accuracy": 0.9127, "f1": 0.6887, "confusion_matrix": [[2291, 161], [84, 271]]}}
 2026-12-12 17:23:16,234 | INFO | load | Tableau extract: {'rows': 11228, 'columns': 24, 'file': 'data/tableau/construction_awards_scored.csv'}
 2026-12-12 17:23:16,235 | INFO | run_all | Run complete: {"finished_utc": "2026-12-12 17:23:16", "cleaning": {"rows_in": 11692, "columns_in": 16, "duplicate_awards_removed": 234, "zero_or_negative_amounts_removed": 230, "missing_key_fields_removed": 0, "end_before_start_removed": 0, "missing_state_labeled_unknown": 1334, "rows_out": 11228, "columns_out": 22}, "tableau_extract": {"rows": 11228, "columns": 24, "file": "data/tableau/construction_awards_scored.csv"}, "step_seconds": {"extract": 171.25, "transform": 0.49, "model": 17.71, "load": 0.24, "total": 189.7}, "selected_model": "random_forest", "test": {"roc_auc": 0.9431, "accuracy": 0.9127, "f1": 0.6887, "confusion_matrix": [[2291, 161], [84, 271]]}}
+2026-12-14 15:17:11,192 | INFO | extract | 2024-10: 716 records so far
+2026-12-14 15:17:35,559 | INFO | extract | 2024-11: 1692 records so far
+2026-12-14 15:17:57,419 | INFO | extract | 2024-12: 2692 records so far
+2026-12-14 15:18:29,959 | INFO | extract | 2025-01: 3692 records so far
+2026-12-14 15:19:00,730 | INFO | extract | 2025-02: 4692 records so far
+2026-12-14 15:19:29,064 | INFO | extract | 2025-03: 5692 records so far
+2026-12-14 15:19:53,026 | INFO | extract | 2025-04: 6692 records so far
+2026-12-14 15:20:22,077 | INFO | extract | 2025-05: 7692 records so far
+2026-12-14 15:20:52,446 | INFO | extract | 2025-06: 8692 records so far
+2026-12-14 15:21:22,805 | INFO | extract | 2025-07: 9692 records so far
+2026-12-14 15:21:48,906 | INFO | extract | 2025-08: 10692 records so far
+2026-12-14 15:22:27,068 | INFO | extract | 2025-09: 11692 records so far
+2026-12-14 15:22:27,109 | INFO | extract | Extracted 11692 award records to usaspending_construction_fy2025.json
+2026-12-14 15:22:27,599 | INFO | transform | Cleaning report: {'rows_in': 11692, 'columns_in': 16, 'duplicate_awards_removed': 234, 'zero_or_negative_amounts_removed': 230, 'missing_key_fields_removed': 0, 'end_before_start_removed': 0, 'missing_state_labeled_unknown': 1334, 'rows_out': 11228, 'columns_out': 22}
+2026-12-14 15:22:42,432 | INFO | model | Model summary: {"selected_model": "random_forest", "test": {"roc_auc": 0.943, "accuracy": 0.9116, "f1": 0.6861, "confusion_matrix": [[2288, 164], [84, 271]]}}
+2026-12-14 15:22:42,687 | INFO | load | Tableau extract: {'rows': 11228, 'columns': 24, 'file': 'data/tableau/construction_awards_scored.csv'}
+2026-12-14 15:22:42,690 | INFO | run_all | Run complete: {"finished_utc": "2026-12-14 15:22:42", "cleaning": {"rows_in": 11692, "columns_in": 16, "duplicate_awards_removed": 234, "zero_or_negative_amounts_removed": 230, "missing_key_fields_removed": 0, "end_before_start_removed": 0, "missing_state_labeled_unknown": 1334, "rows_out": 11228, "columns_out": 22}, "tableau_extract": {"rows": 11228, "columns": 24, "file": "data/tableau/construction_awards_scored.csv"}, "step_seconds": {"extract": 343.82, "transform": 0.48, "model": 14.83, "load": 0.26, "total": 359.39}, "selected_model": "random_forest", "test": {"roc_auc": 0.943, "accuracy": 0.9116, "f1": 0.6861, "confusion_matrix": [[2288, 164], [84, 271]]}}
