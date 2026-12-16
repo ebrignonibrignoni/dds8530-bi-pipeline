@@ -27,7 +27,7 @@ with DAG(
     start_date=datetime(2026, 12, 1),
     catchup=False,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=10)},
-    tags=["dds8530", "tableau"],
+    tags=["construction-bi", "tableau"],
 ) as dag:
     extract_task = PythonOperator(task_id="extract_usaspending", python_callable=_extract)
     refresh_task = PythonOperator(task_id="transform_model_load", python_callable=_transform_model_load)
