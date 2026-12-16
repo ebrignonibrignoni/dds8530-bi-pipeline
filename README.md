@@ -45,10 +45,6 @@ python run_all.py
 
 The random forest had the best cross-validated ROC AUC (0.940). The 0.70 decision threshold was tuned to maximize F1 on out-of-fold training predictions, never on the test split.
 
-## Academic context
-
-Built by C. Elizabeth Brignoni Brignoni as part of doctoral coursework (DDS-8530 Big Data Integration, National University, PhD in Technology Management, Data Science Specialization).
-
 ## About the author
 
 C. Elizabeth Brignoni Brignoni, PhD student in Technology Management (Data Science Specialization) at National University and construction project manager with 12+ years in federal and commercial work. Portfolio: [c-elizabeth-brignoni.netlify.app](https://c-elizabeth-brignoni.netlify.app) | [LinkedIn](https://www.linkedin.com/in/c-brignoni-brignoni-47a58b246)
