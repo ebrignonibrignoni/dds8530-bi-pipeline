@@ -1,6 +1,17 @@
-# Business Intelligence for Federal Construction Contracts
+# Federal Construction Contract Intelligence
 
-DDS-8530 Big Data Integration, Signature Assignment 8. Author: C. Elizabeth Brignoni Brignoni.
+**ETL, predictive scoring and a self-refreshing Tableau dashboard for U.S. federal construction spending**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat-square&logo=tableau&logoColor=white) ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+**Business question:** which federal construction awards will be high value, and where is the money going?
+
+## At a glance
+
+- Pulls **11,692** awards from the USAspending.gov API every week, joins them with reference data in SQL and cleans them to **11,228** analysis-ready records
+- Scores every award with a tuned random forest: **0.943 ROC AUC** and **0.913 accuracy**, against a 0.500 baseline
+- Refreshes the Tableau data source automatically every Monday through a scheduled GitHub Actions workflow, with Airflow and cron alternatives
+- Full refresh in about **3 minutes**, covered by automated tests
 
 An ETL and predictive analytics pipeline that feeds a Tableau dashboard of federal construction contract awards (NAICS sector 23) from USAspending.gov.
 
@@ -33,6 +44,10 @@ python run_all.py
 | Full refresh run time | 189.7 s (API extract 171.3 s) |
 
 The random forest had the best cross-validated ROC AUC (0.940). The 0.70 decision threshold was tuned to maximize F1 on out-of-fold training predictions, never on the test split.
+
+## Academic context
+
+Built by C. Elizabeth Brignoni Brignoni as part of doctoral coursework (DDS-8530 Big Data Integration, National University, PhD in Technology Management, Data Science Specialization).
 
 ## About the author
 
